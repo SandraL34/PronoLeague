@@ -41,7 +41,7 @@ Le projet a été conçu pour être réalisé en quelques heures tout en appliqu
 
 ### Base de données
 
-- PostgreSQL
+- MariaDB
 
 ### Tests
 
