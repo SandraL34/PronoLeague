@@ -21,7 +21,7 @@ Je maîtrise principalement Java et Spring pour le backend en Angular pour le fr
 
 Back-end : Java + Spring Boot
 Front-end : Angular
-BDD : PostgreSQL
+BDD : MariaDB
 Tests : JUnit 5 + Mockito
 Linter : ESLint
 Format code : Prettier
