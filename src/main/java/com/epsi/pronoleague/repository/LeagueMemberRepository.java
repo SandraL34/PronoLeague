@@ -1,4 +1,4 @@
-package com.epsi.pronoleague.Repository;
+package com.epsi.pronoleague.repository;
 
 import com.epsi.pronoleague.model.LeagueMember;
 import org.springframework.data.jpa.repository.JpaRepository;
