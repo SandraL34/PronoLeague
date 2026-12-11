@@ -1,7 +1,53 @@
+### Journal
+
 | Objectif | Prompt (résumé) | Outil | Résultat | Verdict | Correction apportée |
 |-----------|-----------|-----------|-----------|-----------|-----------|
-|Choix de la stack | Rappel du contexte (cahier des charges, mes capacités, cadre du module qui ne dure que quelques heures) + Can you give me your opinion on the most appropriate tech stack for this project (programming language, API framework, database, testing framework, linter.) and then compare it with the one I'm considering first + les critères qui sont importants à prendre en compte  | Copilot | Recommandation de la solution que j'avais proposé mais comparaison avec une autre stack (notamment avec React en front) sur les critères posés, proposé comme alternative | Révisé pour utiliser plutôt mariaDB qui est déjà installé (et pas postrgresql) ||
+|Choix de la stack | Rappel du contexte + rappel des fonctionnalités + A database will be required to handle a moderate amount of data, along with automated tests to ensure the application works correctly. I am mainly proficient in Java and Spring for the back-end, and Angular for the front-end. Can you give me your opinion on the most appropriate tech stack for this project (programming language, API framework, database, testing framework, linter.) and then compare it with the one I'm considering first. Criteria to consider: Ease of learning and getting started, Maintainability, Availability of documentation and learning resources, Whether the tech stack is widely used and has proven its reliability, Suitability for my specific context and requirements, Ability to easily generate code using GitHub Copilot. | Copilot | Recommandation de la solution que j'avais proposée mais comparaison avec une autre stack (notamment avec React en front) sur les critères posés, proposée comme alternative | Révisé | Utilisation de MariaDB qui est déjà installé (et pas PostrgreSQL) |
+|Spécification v1 faire planifier | Rappel du contexte + fonctionnalités + règles + My objective: Transform the list of features and the rules R1 to R8 into user stories with acceptance criteria. Do not write anything yet. Instead, rephrase the requirements, list the assumptions, and ask any blocking questions.| Copilot | Bonne reformulation des besoins et hypothèses. Identification de certains points à éclaircir (saisie des matchs, définition de l'admin, quand calculer les résultats, choix des matchs d'une ligue, cas où on ne saisit pas de pronostic, limite de membres par ligue, quitter une ligue, créateur d'une ligue est-il membre) et d'autres qui n'ont pas lieu d'être dans le contexte (score négatif, rejoindre plusieurs fois une ligue, règles d'égalité supplémentaires, obligation de rejoindre une ligue pour pronostiquer)| Révisé | Ajout des règles qui me semblaient pertinentes |
 |||||||
 |||||||
 |||||||
-|||||||
+
+### Eléments récurrents utilisés pour les prompts
+#### Rappel du contexte
+As part of a module on Coding with Generative AI, I have to develop a project called PronoLeague, a sports prediction application.
+The project will be developed within just a few hours.
+<br>
+<br>
+
+#### Rappel des fonctionnalités
+
+The expected features:
+- Sign up and log in.
+- Create a league: each league is assigned a unique invitation code.
+- Join a league using this invitation code.
+- View the list of upcoming matches.
+- Submit and edit predictions (home team score, away team score) until the match kicks off.
+- An administrator enters the final result of a match.
+- Points are calculated automatically.
+- View the league leaderboard.
+<br>
+<br>
+
+#### Rappel des règles
+Here are the 8 rules I have to follow:
+- R1	An exact score prediction earns 3 points.
+- R2	Predicting the correct outcome (home win, draw, or away win) without predicting the exact score earns 1 point.
+- R3	An incorrect outcome earns 0 points.
+- R4	A prediction is only accepted strictly before kick-off. Dates are compared using absolute timestamps (UTC).
+- R5	Each player can submit only one prediction per match. They can modify it until kick-off.
+- R6	Only league members can view the league leaderboard.
+- R7	Other members' predictions are only visible after kick-off (to prevent copying).
+- R8	In the event of a tie in the leaderboard, the player with the most exact score predictions ranks higher.
+<br>
+<br>
+
+#### Rappel de la stack
+
+Here is my tech stack:
+- Back-end: Java + Spring Boot
+- Front-end: Angular
+- Database: MariaDB
+- Testing: JUnit 5 + Mockito
+- Linter: ESLint
+- Code formatter: Prettier
